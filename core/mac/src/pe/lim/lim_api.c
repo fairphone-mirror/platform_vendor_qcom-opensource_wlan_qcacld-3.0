@@ -16,6 +16,13 @@
  * PERFORMANCE OF THIS SOFTWARE.
  */
 
+/* Suppress -Waddress-of-packed-member for new toolchain update.
+ * Bug: http://b/33566695
+ */
+#if __clang_major__ >= 4
+#pragma clang diagnostic ignored "-Waddress-of-packed-member"
+#endif
+
 /*
  * This file lim_api.cc contains the functions that are
  * exported by LIM to other modules.
