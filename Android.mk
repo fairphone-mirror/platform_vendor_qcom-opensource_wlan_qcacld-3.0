@@ -105,7 +105,7 @@ endif
 
 # DLKM_DIR was moved for JELLY_BEAN (PLATFORM_SDK 16)
 ifeq ($(call is-platform-sdk-version-at-least,16),true)
-	DLKM_DIR := $(TOP)/device/qcom/common/dlkm
+	DLKM_DIR := $(FP_PATH)/dlkm
 else
 	DLKM_DIR := build/dlkm
 endif # platform-sdk-version
