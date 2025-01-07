@@ -1606,6 +1606,7 @@ void lim_ieee80211_pack_ehtcap(uint8_t *ie, tDot11fIEeht_cap dot11f_eht_cap,
  * @dot11f_eht_cap: output pointer to dot11f EHT capabilities IE structure
  * @dot11f_he_cap: dot11f HE capabilities IE structure
  * @freq: frequency
+ * @is_eht_cap_from_sta: Is the IE received from non-AP STA device.
  *
  * This API is used to strip and decode EHT caps IE which is of variable in
  * length depending on the HE capabilities IE content.
@@ -1615,7 +1616,8 @@ void lim_ieee80211_pack_ehtcap(uint8_t *ie, tDot11fIEeht_cap dot11f_eht_cap,
 QDF_STATUS lim_strip_and_decode_eht_cap(uint8_t *ie, uint16_t ie_len,
 					tDot11fIEeht_cap *dot11f_eht_cap,
 					tDot11fIEhe_cap dot11f_he_cap,
-					uint16_t freq);
+					uint16_t freq,
+					bool is_eht_cap_from_sta);
 
 /**
  * lim_ieee80211_pack_ehtop() - Pack EHT Operations IE
@@ -1654,7 +1656,22 @@ QDF_STATUS lim_strip_and_decode_eht_op(uint8_t *ie, uint16_t ie_len,
 				       tDot11fIEVHTOperation dot11f_vht_op,
 				       tDot11fIEhe_op dot11f_he_op,
 				       tDot11fIEHTInfo dot11f_ht_info);
-
+/**
+ * lim_strip_and_decode_tpe_ie(): API to decode TPE IE
+ * @ie: pointer to IE
+ * @ie_len: length of IE
+ * @transmit_power_env: pointer to dot11f TPE IE structure
+ * @num_transmit_power_env: number of TPE IE
+ *
+ * This API is used to strip and decode TPE IE which is of variable length
+ * depending on the bandwidth.
+ *
+ * Return: QDF_STATUS
+ */
+QDF_STATUS
+lim_strip_and_decode_tpe_ie(uint8_t *ie, uint16_t ie_len,
+			    tDot11fIEtransmit_power_env *transmit_power_env,
+			    uint16_t *num_transmit_power_env);
 #else
 static inline QDF_STATUS
 populate_dot11f_eht_caps(struct mac_context *mac_ctx,
@@ -1699,7 +1716,8 @@ static inline
 QDF_STATUS lim_strip_and_decode_eht_cap(uint8_t *ie, uint16_t ie_len,
 					tDot11fIEeht_cap *dot11f_eht_cap,
 					tDot11fIEhe_cap dot11f_he_cap,
-					uint16_t freq)
+					uint16_t freq,
+					bool is_eht_cap_from_sta)
 {
 	return QDF_STATUS_SUCCESS;
 }
@@ -1718,6 +1736,14 @@ QDF_STATUS lim_strip_and_decode_eht_op(uint8_t *ie, uint16_t ie_len,
 				       tDot11fIEVHTOperation dot11f_vht_op,
 				       tDot11fIEhe_op dot11f_he_op,
 				       tDot11fIEHTInfo dot11f_ht_info)
+{
+	return QDF_STATUS_SUCCESS;
+}
+
+static inline QDF_STATUS
+lim_strip_and_decode_tpe_ie(uint8_t *ie, uint16_t ie_len,
+			    tDot11fIEtransmit_power_env *transmit_power_env,
+			    uint16_t *num_transmit_power_env)
 {
 	return QDF_STATUS_SUCCESS;
 }
