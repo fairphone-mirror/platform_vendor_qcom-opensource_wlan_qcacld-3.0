@@ -641,6 +641,7 @@ struct wlan_mlo_ie_info {
  * @prev_auth_seq_num: Sequence number of previously received auth frame to
  *                     detect duplicate frames.
  * @prev_auth_mac_addr: mac_addr of the sta correspond to @prev_auth_seq_num
+ * @cal_tpc_post_csa: Recalculate tx power power csa
  * @obss_offload_cfg:
  * @current_obss_detection:
  * @is_session_obss_offload_enabled:
@@ -1005,6 +1006,7 @@ struct pe_session {
 #endif
 #endif /* WLAN_FEATURE_11BE */
 	uint8_t user_edca_set;
+	bool cal_tpc_post_csa;
 	bool is_oui_auth_assoc_6mbps_2ghz_enable;
 	bool is_unexpected_peer_error;
 	uint8_t join_probe_cnt;
