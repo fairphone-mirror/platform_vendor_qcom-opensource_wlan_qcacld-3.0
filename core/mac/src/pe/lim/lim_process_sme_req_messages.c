@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2012-2021 The Linux Foundation. All rights reserved.
- * Copyright (c) 2021-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  *
  * Permission to use, copy, modify, and/or distribute this software for
  * any purpose with or without fee is hereby granted, provided that the
@@ -5728,12 +5728,12 @@ lim_update_ext_tpe_power(struct mac_context *mac, struct pe_session *session,
 		if (existing_pwr_count >= MAX_NUM_PWR_LEVEL) {
 			pe_debug("already updated %d psd powers",
 				 existing_pwr_count);
-			return 0;
+			return existing_pwr_count;
 		}
 
 		if (!ext_psd_count)  {
 			pe_debug("Ext psd count is 0");
-			return 0;
+			return existing_pwr_count;
 		}
 
 		total_psd_power = existing_pwr_count + ext_psd_count;
